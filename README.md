@@ -484,14 +484,37 @@ npm run lint
 ```
 
 ### Vercel デプロイ
+#### 前提条件
+github cliインストール済み
+vercel cliインストール済み
+Vercelアカウントあり（無料のHobbyプラン）
+
+#### 手順
 1. GitHub にコードをプッシュ
-2. Vercel Dashboard で GitHub リポジトリを選択
-3. 環境変数を設定:
-   - `SALESFORCE_CLIENT_ID`
-   - `SALESFORCE_USERNAME` 
-   - `SALESFORCE_PRIVATE_KEY` (改行を \\n に変換)
-   - `JWT_SECRET` (32バイト必須)
+   - gh repo create
+   - git push -u origin main
+2. Vercel ログイン
+   - vercel login
+   - Continue with GitHub を選択し、ブラウザで認証
+   - vercel link でプロジェクトをvercelにリンク
+3. 環境変数を設定
+   - vercel env add SALESFORCE_CLIENT_ID production
+   - vercel env add SALESFORCE_LOGIN_URL production
+   - vercel env add SALESFORCE_USERNAME production
+   - vercel env add SALESFORCE_PRIVATE_KEY production
+   - vercel env add JWT_SECRET production
 4. デプロイ実行
+   - vercel --prod
+5. アクセス制限解除（一般公開するため）
+   - Vercelダッシュボードへ → https://vercel.com/dashboard
+   - プロジェクトを選択
+   - 左側メニューから「Vercel Authentication」検索して「OFF」に「保存（Save）」を押す
+
+**補足Tips**
+- `vercel env ls` → 環境変数の一覧表示（値は表示されない）
+- `vercel env rm VAR prod` → 環境変数の削除
+- `vercel dev` → ローカルでのVercel環境再現
+- `.vercel/project.json` → Vercelリンク情報
 
 ### 🔧 API使用例 (curl)
 
