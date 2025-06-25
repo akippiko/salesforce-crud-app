@@ -142,26 +142,26 @@ export default function AccountList({ onEditAccount }: AccountListProps) {
           </div>
 
           {/* Account一覧テーブル */}
-          <div className="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
+          <div className="overflow-x-auto shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
             <table className="min-w-full divide-y divide-gray-300">
               <thead className="bg-gray-50">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider min-w-[200px]">
                     Account名
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider min-w-[100px] hidden sm:table-cell">
                     タイプ
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider min-w-[120px] hidden md:table-cell">
                     業界
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider min-w-[130px] hidden lg:table-cell">
                     電話番号
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider min-w-[140px] hidden xl:table-cell">
                     更新日時
                   </th>
-                  <th className="relative px-6 py-3">
+                  <th className="sticky right-0 bg-gray-50 px-3 py-3 min-w-[120px]">
                     <span className="sr-only">操作</span>
                   </th>
                 </tr>
@@ -182,34 +182,36 @@ export default function AccountList({ onEditAccount }: AccountListProps) {
                 ) : (
                   accounts.map((account) => (
                     <tr key={account.Id} className="hover:bg-gray-50">
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                        {account.Name}
+                      <td className="px-3 py-4 text-sm font-medium text-gray-900 max-w-[200px] truncate">
+                        <div className="truncate" title={account.Name}>
+                          {account.Name}
+                        </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      <td className="px-3 py-4 whitespace-nowrap text-sm text-gray-500 hidden sm:table-cell">
                         {account.Type || '-'}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      <td className="px-3 py-4 whitespace-nowrap text-sm text-gray-500 hidden md:table-cell">
                         {account.Industry || '-'}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      <td className="px-3 py-4 whitespace-nowrap text-sm text-gray-500 hidden lg:table-cell">
                         {account.Phone || '-'}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      <td className="px-3 py-4 whitespace-nowrap text-sm text-gray-500 hidden xl:table-cell">
                         {account.LastModifiedDate
                           ? formatDate(account.LastModifiedDate)
                           : '-'}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                        <div className="flex space-x-2">
+                      <td className="sticky right-0 bg-white px-3 py-4 text-right text-sm font-medium">
+                        <div className="flex space-x-1 justify-end">
                           <button
                             onClick={() => onEditAccount(account.Id!)}
-                            className="text-indigo-600 hover:text-indigo-900"
+                            className="text-indigo-600 hover:text-indigo-900 px-2 py-1 text-xs"
                           >
                             編集
                           </button>
                           <button
                             onClick={() => handleDelete(account.Id!, account.Name)}
-                            className="text-red-600 hover:text-red-900"
+                            className="text-red-600 hover:text-red-900 px-2 py-1 text-xs"
                             disabled={loading}
                           >
                             削除
