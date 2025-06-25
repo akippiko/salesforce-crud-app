@@ -5,7 +5,7 @@ import { CSRFProtection } from '@/lib/csrf-protection';
  * GET /api/auth/csrf
  * CSRFトークンを取得
  */
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     const response = NextResponse.json({
       success: true,

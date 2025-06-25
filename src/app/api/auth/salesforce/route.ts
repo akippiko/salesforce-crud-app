@@ -18,7 +18,7 @@ interface SalesforceTokenResponse {
  * POST /api/auth/salesforce
  * Salesforce JWT Bearer Token Flowで認証を実行
  */
-export async function POST(request: NextRequest) {
+export async function POST() {
   try {
     // Step 1: Salesforce用JWT Bearer Tokenを生成
     const jwtToken = generateSalesforceJWT();
@@ -97,21 +97,23 @@ export async function POST(request: NextRequest) {
     console.log("✅ アプリケーション用JWT & Cookie設定完了");
 
     return authResponse;
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("❌ Salesforce認証エラー:", error);
     console.log("⏰ エラー発生時刻:", new Date().toISOString());
 
     // 詳細なエラーログ
-    if (error.response) {
+    const axiosError = error as { response?: { status: number; data: unknown }; request?: unknown; code?: string; message?: string };
+    
+    if (axiosError.response) {
       console.error(
         "📤 レスポンスエラー:",
-        error.response.status,
-        error.response.data,
+        axiosError.response.status,
+        axiosError.response.data,
       );
-    } else if (error.request) {
-      console.error("📡 リクエストエラー:", error.code, error.message);
+    } else if (axiosError.request) {
+      console.error("📡 リクエストエラー:", axiosError.code, axiosError.message);
     } else {
-      console.error("🔧 設定エラー:", error.message);
+      console.error("🔧 設定エラー:", axiosError.message);
     }
 
     return NextResponse.json(
@@ -121,10 +123,10 @@ export async function POST(request: NextRequest) {
         error:
           process.env.NODE_ENV === "development"
             ? {
-                message: error.message,
-                code: error.code,
-                status: error.response?.status,
-                data: error.response?.data,
+                message: axiosError.message,
+                code: axiosError.code,
+                status: axiosError.response?.status,
+                data: axiosError.response?.data,
               }
             : "内部エラー",
       },

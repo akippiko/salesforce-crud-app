@@ -16,6 +16,7 @@ interface AppJWTPayload {
   salesforceAccessToken: string;
   salesforceInstanceUrl: string;
   userId: string;
+  [key: string]: unknown; // JWTPayloadとの互換性のため
 }
 
 /**

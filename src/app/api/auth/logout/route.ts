@@ -7,7 +7,7 @@ import { CSRFProtection } from '@/lib/csrf-protection';
  * ログアウト処理（CSRF保護付き）
  */
 export const POST = CSRFProtection.withCSRFProtection(
-  async function (request: NextRequest): Promise<NextResponse> {
+  async function (): Promise<NextResponse> {
     try {
       const response = NextResponse.json({
         success: true,

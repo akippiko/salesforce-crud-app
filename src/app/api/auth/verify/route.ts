@@ -43,7 +43,6 @@ export async function GET(request: NextRequest) {
       message: '認証済みです',
       data: {
         user: userData,
-        tokenExpiry: decoded.exp,
       },
     });
   } catch (error) {
