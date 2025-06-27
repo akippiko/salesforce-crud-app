@@ -3,6 +3,12 @@
 Next.jsをAPIサーバーとして使用し、Salesforce REST APIと連携するセキュアなCRUDアプリケーションです。  
 **HttpOnly Cookie + CSRF対策**による強固な認証システムと、JWT Bearer Token Flowを実装しています。
 
+## 🌐 デモサイト
+
+- **URL**: https://salesforce-crud-app.vercel.app/
+
+※ 本サイトはデモ環境です。公開は一定期間のみとなる場合があります。
+
 ## 🏗️ システム構成
 
 ```mermaid
