@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@vercel/analytics": "^1.5.0",
     "axios": "^1.9.0",
     "jose": "^6.0.11",
     "jsforce": "^3.8.2",
