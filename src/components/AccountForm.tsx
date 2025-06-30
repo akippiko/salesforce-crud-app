@@ -204,7 +204,7 @@ export default function AccountForm({ accountId, onSaved }: AccountFormProps) {
                 value={formData.Name}
                 onChange={handleInputChange}
                 required
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 text-gray-900"
                 placeholder="取引先名を入力してください"
               />
             </div>
@@ -219,7 +219,7 @@ export default function AccountForm({ accountId, onSaved }: AccountFormProps) {
                 name="Type"
                 value={formData.Type}
                 onChange={handleInputChange}
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 text-gray-900"
               >
                 <option value="">選択してください</option>
                 <option value="Prospect">見込み客</option>
@@ -240,7 +240,7 @@ export default function AccountForm({ accountId, onSaved }: AccountFormProps) {
                 name="Industry"
                 value={formData.Industry}
                 onChange={handleInputChange}
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 text-gray-900"
               >
                 <option value="">選択してください</option>
                 <option value="Technology">テクノロジー</option>
@@ -265,7 +265,7 @@ export default function AccountForm({ accountId, onSaved }: AccountFormProps) {
                 name="Phone"
                 value={formData.Phone}
                 onChange={handleInputChange}
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 text-gray-900"
                 placeholder="03-1234-5678"
               />
             </div>
@@ -281,7 +281,7 @@ export default function AccountForm({ accountId, onSaved }: AccountFormProps) {
                 name="Website"
                 value={formData.Website}
                 onChange={handleInputChange}
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 text-gray-900"
                 placeholder="https://example.com"
               />
             </div>
@@ -298,7 +298,7 @@ export default function AccountForm({ accountId, onSaved }: AccountFormProps) {
                   name="BillingStreet"
                   value={formData.BillingStreet}
                   onChange={handleInputChange}
-                  className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                  className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 text-gray-900"
                   placeholder="1-1-1 ○○町"
                 />
               </div>
@@ -312,7 +312,7 @@ export default function AccountForm({ accountId, onSaved }: AccountFormProps) {
                   name="BillingCity"
                   value={formData.BillingCity}
                   onChange={handleInputChange}
-                  className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                  className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 text-gray-900"
                   placeholder="東京都千代田区"
                 />
               </div>
@@ -328,7 +328,7 @@ export default function AccountForm({ accountId, onSaved }: AccountFormProps) {
                 name="BillingCountry"
                 value={formData.BillingCountry}
                 onChange={handleInputChange}
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 text-gray-900"
                 placeholder="日本"
               />
             </div>
@@ -344,7 +344,7 @@ export default function AccountForm({ accountId, onSaved }: AccountFormProps) {
                 rows={4}
                 value={formData.Description}
                 onChange={handleInputChange}
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 text-gray-900"
                 placeholder="Account の詳細説明..."
               />
             </div>
